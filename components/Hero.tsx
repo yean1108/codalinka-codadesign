@@ -1,29 +1,4 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
 export default function Hero() {
-  const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 })
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      // 计算相对于视口的位置（百分比）
-      const x = (e.clientX / window.innerWidth) * 100
-      const y = (e.clientY / window.innerHeight) * 100
-      
-      setMousePosition({ x, y })
-    }
-
-    // 初始位置设置为屏幕中央
-    setMousePosition({ x: 50, y: 50 })
-
-    window.addEventListener('mousemove', handleMouseMove)
-    
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove)
-    }
-  }, [])
-
   return (
     <section
       id="home"
@@ -32,16 +7,7 @@ export default function Hero() {
       {/* Decorative elements - 使用所有颜色 */}
       <div className="absolute top-20 right-10 w-32 h-32 bg-rose opacity-10 rounded-full blur-2xl" />
       <div className="absolute bottom-20 left-10 w-40 h-40 bg-sage opacity-10 rounded-full blur-2xl" />
-      
-      {/* 跟随鼠标的黄色圆圈 */}
-      <div
-        className="absolute w-24 h-24 bg-mustard opacity-8 rounded-full blur-xl pointer-events-none transition-all duration-700 ease-out"
-        style={{
-          left: `${mousePosition.x}%`,
-          top: `${mousePosition.y}%`,
-          transform: 'translate(-50%, -50%)',
-        }}
-      />
+      <div className="absolute top-1/2 left-20 w-24 h-24 bg-mustard opacity-8 rounded-full blur-xl animate-float-left" />
       
       <div className="max-w-4xl mx-auto px-6 text-center relative z-10 py-32">
         <h1 className="text-6xl md:text-8xl font-serif font-normal text-brown mb-8 tracking-tight leading-tight">
